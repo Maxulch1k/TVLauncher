@@ -77,6 +77,9 @@ namespace BL {
 
             SDL_Surface *background_surface = nullptr;
             Texture *background_texture = nullptr;
+            Font *clock_font = nullptr;
+            Texture *clock_texture = nullptr;
+            std::string clock_text;
 
             bool card_error = false;
             SDL_Surface *error_bg = nullptr;
@@ -142,6 +145,7 @@ namespace BL {
             void add_press(MenuEntry &entry) { press_queue.emplace_back(entry); }
             void update_shift();
             void update_press();
+            void update_clock();
 
         public:
             Layout(const std::string &file, int w, int h, Launcher &launcher);

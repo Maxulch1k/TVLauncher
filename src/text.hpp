@@ -12,7 +12,7 @@ namespace BL {
 
         public:
             Font(const std::string &file, int height);
-            ~Font() = default;
+            ~Font();
             SDL_Surface *render_text(const std::string &text, SDL_Rect *src_rect, SDL_Rect *dst_rect, int max_width);
     };
 }

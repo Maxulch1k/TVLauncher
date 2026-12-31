@@ -2,6 +2,7 @@
 #include <set>
 #include <memory>
 #include <array>
+#include <ctime>
 #include <libxml/xmlmemory.h>
 #include <libxml/parser.h>
 #include "logger.hpp"
@@ -393,7 +394,35 @@ void BL::Layout::load_textures(BL::Renderer &renderer)
         screensaver->set_renderer(renderer);
         screensaver->render_texture();
     }
+    clock_font = new BL::Font(SIDEBAR_FONT, std::max(18, screen_height / 32));
+    update_clock();
     BL::logger::debug("Sucessfully rendered textures");
+}
+
+void BL::Layout::update_clock()
+{
+    const std::time_t now = std::time(nullptr);
+    std::tm local_time{};
+#ifdef _WIN32
+    localtime_s(&local_time, &now);
+#else
+    localtime_r(&now, &local_time);
+#endif
+    char buffer[64]{};
+    if (std::strftime(buffer, sizeof(buffer), "%a %b %d  %H:%M", &local_time) == 0)
+        return;
+    if (clock_text == buffer)
+        return;
+    clock_text = buffer;
+
+    SDL_Surface *surface = clock_font->render_text(clock_text, nullptr, nullptr, screen_width / 3);
+    if (!surface)
+        return;
+    delete clock_texture;
+    clock_texture = renderer->create_texture(*surface);
+    BL::free_surface(surface);
+    clock_texture->set_x(static_cast<float>(screen_width) - clock_texture->get_w() - screen_width * 0.035f);
+    clock_texture->set_y(screen_height * 0.035f);
 }
 
 void BL::Layout::move_up()
@@ -684,6 +713,7 @@ void BL::Layout::update()
 
 void BL::Layout::draw()
 {
+    update_clock();
     renderer->clear();
 
     // Draw background
@@ -716,6 +746,8 @@ void BL::Layout::draw()
     // Draw screensaver
     if (screensaver && screensaver->is_active())
         screensaver->draw();
+    else if (clock_texture)
+        renderer->draw(*clock_texture);
 
     // Output to screen
     renderer->present();
@@ -731,6 +763,8 @@ BL::Layout::Layout(const std::string &file, int w, int h, Launcher &launcher):
 }
 BL::Layout::~Layout()
 {
+    delete clock_texture;
+    delete clock_font;
     delete error_texture;
     delete background_texture;
     delete sidebar_highlight;

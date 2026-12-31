@@ -13,6 +13,12 @@ BL::Font::Font(const std::string &file, int height)
         BL::logger::critical("Could not open font\nSDL Error: {}\n", SDL_GetError());
 }
 
+BL::Font::~Font()
+{
+    if (font)
+        TTF_CloseFont(font);
+}
+
 SDL_Surface* BL::Font::render_text(const std::string &text, SDL_Rect *src_rect, SDL_Rect *dst_rect, int max_width)
 {
     SDL_Surface *surface = nullptr;
