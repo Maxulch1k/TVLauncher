@@ -1,54 +1,34 @@
-# big-launcher
-**big-launcher** is a work-in-progress HTPC application launcher. The design is loosely based on the [Roku UI](https://www.techhive.com/wp-content/uploads/2022/01/rokuui-100899030-orig.jpg), consisting of a sidebar menu on the left, and selectable apps on the right. This project is intended to be the successor to my other HTPC project, [Flex Launcher](https://github.com/complexlogic/flex-launcher). Compared to Flex Launcher, big-launcher will be more graphically advanced, but less customizable. The program will be written in C++ and utilize SDL for graphics.
-
-"big-launcher" is a temporary working title only; prior to release, a proper title will be chosen. If you have a suggestion for what the program title should be, please reach out with via an Issue or Discussion topic. If you have graphic design skills, I could also use help in creating the application logo/icon.
+# TVLauncher
+**TVLauncher** is a work-in-progress HTPC application launcher. The design is loosely based on the Roku UI, consisting of a sidebar menu on the left and selectable apps on the right. The program is written in C++ and uses SDL for graphics.
 
 ![Screenshot](https://user-images.githubusercontent.com/95071366/210119196-7925ff34-cec6-4d5f-b580-ef59990e83a2.png)
 
 ## Current Status
-The program has progressed to the point where it can be used in a working HTPC setup, but it's not ready for release yet. I still need to improve the appearance, stability/error handling, and implement a few more desired features.
+The program has progressed to the point where it can be used in a working HTPC setup. The initial feature roadmap below is complete; appearance, stability, and error handling can continue to improve.
 
-Feel free to try it out. The latest Windows development build can be downloaded [here](https://nightly.link/complexlogic/big-launcher/workflows/build/master/Windows%20build.zip). Linux users should [build from source](#building).
+Linux users should [build from source](#building).
 
-There isn't any documentation written yet. There are two configuration files: `layout.xml` and `config.ini`. The `layout.xml` file defines the menus and application images, and `config.ini` controls the general behavior. You can get a general idea of how the configuration works by studying the default files.
+There are two configuration files: `layout.xml` and `config.ini`. The `layout.xml` file defines menus and application images, and `config.ini` controls general behavior.
+
+The default layout includes a **Settings** menu. On Linux, Network opens `nm-connection-editor`, Bluetooth opens `blueman-manager`, and System Settings uses KDE System Settings or XFCE Settings Manager. On Windows, the network and Bluetooth entries open the corresponding Windows Settings pages.
 
 ### Development Roadmap
-The following must be accomplished before an initial release can be made:
-- [x] Layout parsing
-- [x] Config parsing
-- [x] Logging
-- [x] Graphics rendering
-- [x] Animations
-- [x] Application card generation
-- [x] Command line parsing
-- [x] Automatic file searching
-- [x] Custom backgrounds
-- [x] Application launching
-- [x] Audio
-- [x] Gamepad controls
-- [x] Hotkeys
-- [x] Screensaver
-- [ ] Clock
-- [x] Config/layout file generation
-- [ ] Project name chosen
-- [ ] Project icon designed
-- [x] Windows support
-- [ ] Documentation written
+- [x] Layout parsing, config parsing, logging, graphics, animations, application cards
+- [x] Command-line parsing, file searching, custom backgrounds, application launching
+- [x] Audio, gamepad controls, hotkeys, screensaver, and clock
+- [x] Config/layout generation, TVLauncher project name, Windows support
+- [x] Build, layout, and settings documentation
+- [ ] Project logo/icon (intentionally omitted)
 
 ## Building
-You need to have the following dependencies installed:
-- SDL3
-- SDL3_image
-- SDL3_ttf
-- libxml2
-- fmt
-- spdlog
+Dependencies: SDL3, SDL3_image, SDL3_ttf, libxml2, fmt, and spdlog.
 
-It has a CMake build system and follows the typical build process:
 ```bash
 mkdir build && cd build
 cmake ..
 make
 ```
 
-The default config references asset files which aren't included in the repo yet because I don't want to permanently bloat the git history with temporary assets from development. You will need to manually download the zip file [here](https://github.com/complexlogic/big-launcher/files/10326572/assets.zip) and extract the contents to your build directory so that the program can find them.
+The included settings icons are copied to the build directory by CMake. Optional fonts, sounds, and media-app artwork are not bundled; install those assets in the build directory or customize `layout.xml` and `config.ini`.
+
+Each `<menu>` in `layout.xml` becomes a sidebar page. Entries specify a title, command, and card. Top-level `<command>` elements create direct sidebar actions. The clock appears in the upper-right and updates once per minute. Use `--config=PATH` and `--layout=PATH` to select config files; `--help` lists all command-line options.
