@@ -77,6 +77,30 @@
 
     </menu>
 
+    <menu title="Settings">
+        <entry title="Network">
+            <command>@CMD_NETWORK@</command>
+            <card>
+                <icon>@ICONS_DIR@network.svg</icon>
+                <background>#1769AA</background>
+            </card>
+        </entry>
+        <entry title="Bluetooth">
+            <command>@CMD_BLUETOOTH@</command>
+            <card>
+                <icon>@ICONS_DIR@bluetooth.svg</icon>
+                <background>#1769AA</background>
+            </card>
+        </entry>
+        <entry title="System Settings">
+            <command>@CMD_SYSTEM_SETTINGS@</command>
+            <card>
+                <icon>@ICONS_DIR@settings.svg</icon>
+                <background>#455A64</background>
+            </card>
+        </entry>
+    </menu>
+
     <!-- Sidebar commands here -->
     <command title="Sleep">:sleep</command>
     <command title="Restart">:restart</command>

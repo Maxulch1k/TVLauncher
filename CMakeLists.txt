@@ -3,12 +3,12 @@ option(VCPKG "Build dependencies with vcpkg" OFF)
 if (VCPKG)
   include("${CMAKE_SOURCE_DIR}/config/vcpkg.cmake")
 endif ()
-project("big-launcher"
+project("TVLauncher"
   LANGUAGES C CXX
   VERSION 0.3
 )
 set(CMAKE_CXX_STANDARD 23)
-set(EXECUTABLE_TITLE "big-launcher")
+set(EXECUTABLE_TITLE "TVLauncher")
 add_compile_definitions("$<$<CONFIG:DEBUG>:DEBUG>")
 if (WIN32)
   set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -63,6 +63,10 @@ if (UNIX)
   set(CMD_STEAM "steam")
   set(CMD_RETROARCH "retroarch")
   set(CMD_MINECRAFT "minecraft")
+  # Use the NetworkManager and Blueman management applications.
+  set(CMD_NETWORK "if command -v nm-connection-editor >/dev/null 2>&1; then nm-connection-editor; else notify-send 'Network settings unavailable' 'Install NetworkManager with nm-connection-editor.'; fi")
+  set(CMD_BLUETOOTH "if command -v blueman-manager >/dev/null 2>&1; then blueman-manager; else notify-send 'Bluetooth settings unavailable' 'Install Blueman to manage Bluetooth devices.'; fi")
+  set(CMD_SYSTEM_SETTINGS "if command -v systemsettings >/dev/null 2>&1; then systemsettings; elif command -v xfce4-settings-manager >/dev/null 2>&1; then xfce4-settings-manager; else notify-send 'Settings unavailable' 'Install your desktop environment settings manager.'; fi")
 elseif (WIN32)
   set(BROWSER_COMMAND "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --start-fullscreen --kiosk")
   set(BROWSER_COMMAND_SMARTTV "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --start-fullscreen --kiosk --user-agent=\"${HTML_USERAGENT}\"")
@@ -76,11 +80,15 @@ elseif (WIN32)
   set(CMD_STEAM "\"C:\\Program Files (x86)\\Steam\\steam.exe\"")
   set(CMD_RETROARCH "retroarch")
   set(CMD_MINECRAFT "minecraft")
+  set(CMD_NETWORK "explorer.exe ms-settings:network")
+  set(CMD_BLUETOOTH "explorer.exe ms-settings:bluetooth")
+  set(CMD_SYSTEM_SETTINGS "explorer.exe ms-settings:")
 endif ()
 
 configure_file(${PROJECT_SOURCE_DIR}/config/config.h.in ${PROJECT_BINARY_DIR}/lconfig.h)
 configure_file(${PROJECT_SOURCE_DIR}/config/layout.xml.in ${PROJECT_BINARY_DIR}/layout.xml)
 configure_file(${PROJECT_SOURCE_DIR}/config/config.ini.in ${PROJECT_BINARY_DIR}/config.ini)
+file(COPY ${PROJECT_SOURCE_DIR}/assets DESTINATION ${PROJECT_BINARY_DIR})
 
 # Generate Windows application manifest
 if (WIN32)
